@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - PG Finder</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="styles/design-system.css">
+  
+  <style>
+    /* Login Page Specific Styles */
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-50) 0%, #ffffff 50%, var(--neutral-50) 100%);
+      padding: var(--spacing-4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-page::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--primary-100) 0%, transparent 70%);
+      opacity: 0.3;
+      border-radius: 50%;
+    }
+
+    .auth-page::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--primary-100) 0%, transparent 70%);
+      opacity: 0.2;
+      border-radius: 50%;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: var(--spacing-8);
+    }
+
+    .auth-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--primary-600);
+      text-decoration: none;
+      margin-bottom: var(--spacing-4);
+    }
+
+    .auth-logo-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      font-size: var(--font-size-xl);
+    }
+
+    .auth-title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--neutral-900);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .auth-subtitle {
+      font-size: var(--font-size-base);
+      color: var(--neutral-600);
+    }
+
+    .auth-card {
+      background-color: #ffffff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--neutral-200);
+      padding: var(--spacing-8);
+    }
+
+    .auth-form {
+      margin-top: var(--spacing-6);
+    }
+
+    .auth-form-group {
+      margin-bottom: var(--spacing-5);
+    }
+
+    .auth-form-label {
+      display: block;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--neutral-700);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .auth-form-input {
+      width: 100%;
+      padding: var(--spacing-3) var(--spacing-4);
+      font-size: var(--font-size-base);
+      font-family: var(--font-family);
+      color: var(--neutral-900);
+      background-color: #ffffff;
+      border: 1px solid var(--neutral-300);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+      outline: none;
+    }
+
+    .auth-form-input:focus {
+      border-color: var(--primary-500);
+      box-shadow: 0 0 0 3px var(--primary-100);
+    }
+
+    .auth-form-input.error {
+      border-color: var(--error);
+    }
+
+    .auth-form-input.error:focus {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+
+    .auth-form-error {
+      display: block;
+      font-size: var(--font-size-sm);
+      color: var(--error);
+      margin-top: var(--spacing-1);
+      min-height: 20px;
+    }
+
+    .auth-form-error:empty {
+      display: none;
+    }
+
+    .auth-form-actions {
+      margin-top: var(--spacing-6);
+    }
+
+    .auth-form-submit {
+      width: 100%;
+      padding: var(--spacing-4);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .auth-form-footer {
+      margin-top: var(--spacing-6);
+      text-align: center;
+      padding-top: var(--spacing-6);
+      border-top: 1px solid var(--neutral-200);
+    }
+
+    .auth-form-footer-text {
+      font-size: var(--font-size-sm);
+      color: var(--neutral-600);
+      margin-bottom: var(--spacing-3);
+    }
+
+    .auth-form-footer-link {
+      color: var(--primary-600);
+      font-weight: var(--font-weight-medium);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .auth-form-footer-link:hover {
+      color: var(--primary-700);
+      text-decoration: underline;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: var(--spacing-6) 0;
+      color: var(--neutral-500);
+      font-size: var(--font-size-sm);
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+
+    .auth-divider::before {
+      margin-right: var(--spacing-4);
+    }
+
+    .auth-divider::after {
+      margin-left: var(--spacing-4);
+    }
+
+    .password-toggle {
+      position: relative;
+    }
+
+    .password-toggle-button {
+      position: absolute;
+      right: var(--spacing-3);
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--neutral-400);
+      cursor: pointer;
+      padding: var(--spacing-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition-fast);
+    }
+
+    .password-toggle-button:hover {
+      color: var(--neutral-600);
+    }
+
+    .password-toggle-button svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .password-toggle .auth-form-input {
+      padding-right: calc(var(--spacing-4) + 28px);
+    }
+
+    @media (max-width: 640px) {
+      .auth-card {
+        padding: var(--spacing-6);
+      }
+
+      .auth-title {
+        font-size: var(--font-size-2xl);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-header">
+        <a href="landing.html" class="auth-logo">
+          <div class="auth-logo-icon">🏠</div>
+          <span>PG Finder</span>
+        </a>
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to your account to continue</p>
+      </div>
+
+      <div class="auth-card">
+        <form class="auth-form" id="loginForm">
+          <div class="auth-form-group">
+            <label for="loginEmail" class="auth-form-label">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              class="auth-form-input"
+              placeholder="Enter your email"
+              required
+            >
+            <span class="auth-form-error" id="emailError"></span>
+          </div>
+
+          <div class="auth-form-group">
+            <label for="loginPassword" class="auth-form-label">Password</label>
+            <div class="password-toggle">
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="auth-form-input"
+                placeholder="Enter your password"
+                required
+              >
+              <button
+                type="button"
+                class="password-toggle-button"
+                id="togglePassword"
+                aria-label="Toggle password visibility"
+              >
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </button>
+            </div>
+            <span class="auth-form-error" id="passwordError"></span>
+          </div>
+
+          <div class="auth-form-actions">
+            <button type="submit" class="btn btn-primary auth-form-submit">
+              Sign In
+            </button>
+          </div>
+
+          <div class="auth-form-footer">
+            <p class="auth-form-footer-text">
+              Don't have an account?
+              <a href="signup.html" class="auth-form-footer-link">Sign up</a>
+            </p>
+            <a href="#" class="auth-form-footer-link" style="font-size: var(--font-size-sm);">
+              Forgot your password?
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Password toggle functionality
+    const togglePassword = document.getElementById('togglePassword');
+    const loginPassword = document.getElementById('loginPassword');
+
+    if (togglePassword && loginPassword) {
+      togglePassword.addEventListener('click', () => {
+        const type = loginPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+        loginPassword.setAttribute('type', type);
+        
+        // Update icon
+        const icon = togglePassword.querySelector('svg');
+        if (type === 'password') {
+          icon.innerHTML = `
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+          `;
+        } else {
+          icon.innerHTML = `
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+          `;
+        }
+      });
+    }
+
+    // API Configuration
+    const API_BASE_URL = 'http://localhost:3000/api'; // Update with your backend URL
+    
+    // Debug: Log API URL (remove in production)
+    console.log('API Base URL:', API_BASE_URL);
+
+    // Utility function to decode JWT token
+    function decodeJWT(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (error) {
+        console.error('Error decoding JWT:', error);
+        return null;
+      }
+    }
+
+    // Function to redirect based on user role
+    function redirectByRole(role) {
+      const roleRoutes = {
+        'student': 'student-dashboard.html',
+        'owner': 'owner-dashboard.html',
+        'admin': 'admin-dashboard.html'
+      };
+      
+      const route = roleRoutes[role.toLowerCase()];
+      if (route) {
+        window.location.href = route;
+      } else {
+        console.error('Unknown role:', role);
+        alert('Unknown user role. Please contact support.');
+      }
+    }
+
+    // Function to display errors
+    function displayError(fieldId, errorMessage) {
+      const errorElement = document.getElementById(fieldId);
+      const inputElement = document.getElementById(fieldId.replace('Error', ''));
+      
+      if (errorElement) {
+        errorElement.textContent = errorMessage;
+      }
+      
+      if (inputElement) {
+        inputElement.classList.add('error');
+      }
+    }
+
+    // Function to clear errors
+    function clearErrors() {
+      const errorElements = document.querySelectorAll('.auth-form-error');
+      const inputElements = document.querySelectorAll('.auth-form-input');
+      
+      errorElements.forEach(el => el.textContent = '');
+      inputElements.forEach(el => el.classList.remove('error'));
+    }
+
+    // Login Form Handler
+    const loginForm = document.getElementById('loginForm');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const emailInput = document.getElementById('loginEmail');
+    const passwordInput = document.getElementById('loginPassword');
+    const submitButton = loginForm?.querySelector('button[type="submit"]');
+
+    if (loginForm) {
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Clear previous errors
+        clearErrors();
+
+        // Disable submit button and show loading state
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = 'Signing in...';
+        }
+
+        try {
+          // Make API call to login endpoint
+          const response = await fetch(`${API_BASE_URL}/auth/login`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              email: emailInput.value.trim(),
+              password: passwordInput.value
+            })
+          });
+
+          // Check if response is ok and can be parsed as JSON
+          let data;
+          const contentType = response.headers.get('content-type');
+          if (contentType && contentType.includes('application/json')) {
+            data = await response.json();
+          } else {
+            const text = await response.text();
+            throw new Error(text || `Server returned status ${response.status}`);
+          }
+
+          if (!response.ok) {
+            // Handle backend validation errors
+            if (data.errors) {
+              // Handle field-specific errors
+              if (data.errors.email) {
+                displayError('emailError', data.errors.email);
+              }
+              if (data.errors.password) {
+                displayError('passwordError', data.errors.password);
+              }
+              // Handle general error message
+              if (data.message && !data.errors.email && !data.errors.password) {
+                displayError('emailError', data.message);
+              }
+            } else if (data.message) {
+              // Handle general error message
+              displayError('emailError', data.message);
+            } else {
+              displayError('emailError', 'Login failed. Please try again.');
+            }
+            
+            // Re-enable submit button
+            if (submitButton) {
+              submitButton.disabled = false;
+              submitButton.textContent = 'Sign In';
+            }
+            return;
+          }
+
+          // Success - store token and user data
+          if (data.token) {
+            localStorage.setItem('token', data.token);
+            
+            // Decode JWT to get user role, or use role from response
+            let userRole = data.role;
+            
+            if (!userRole && data.token) {
+              const decodedToken = decodeJWT(data.token);
+              if (decodedToken) {
+                userRole = decodedToken.role || decodedToken.userRole;
+              }
+            }
+            
+            // Store user data if provided
+            if (data.user) {
+              localStorage.setItem('user', JSON.stringify(data.user));
+            }
+            
+            // Redirect based on role
+            if (userRole) {
+              redirectByRole(userRole);
+            } else {
+              console.error('No role found in response');
+              alert('Login successful, but role information is missing. Redirecting to default dashboard.');
+              window.location.href = 'student-dashboard.html';
+            }
+          } else {
+            throw new Error('No token received from server');
+          }
+        } catch (error) {
+          console.error('Login error:', error);
+          
+          // Provide more specific error messages
+          let errorMessage = 'Network error. Please check your connection and try again.';
+          
+          if (error.message) {
+            if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+              errorMessage = 'Cannot connect to server. Please ensure the backend server is running and the API URL is correct.';
+            } else if (error.message.includes('CORS')) {
+              errorMessage = 'CORS error. Please check backend CORS configuration.';
+            } else {
+              errorMessage = error.message;
+            }
+          }
+          
+          displayError('emailError', errorMessage);
+          
+          // Re-enable submit button
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Sign In';
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+

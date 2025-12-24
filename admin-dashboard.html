@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - PG Finder</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="styles/design-system.css">
+  
+  <!-- Auth Utility -->
+  <script src="js/auth.js"></script>
+  <link rel="icon" href="/favicon.ico">
+  
+  <style>
+    /* Admin Dashboard Styles */
+    .admin-dashboard-wrapper {
+      color: var(--neutral-900);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .admin-subtitle {
+      font-size: var(--font-size-base);
+      color: var(--neutral-600);
+    }
+
+    /* Stats Cards */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-4);
+      margin-bottom: var(--spacing-8);
+    }
+
+    .admin-stat-card {
+      background-color: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--neutral-200);
+      padding: var(--spacing-5);
+      transition: all var(--transition-base);
+    }
+
+    .admin-stat-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .admin-stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-3);
+    }
+
+    .admin-stat-label {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--neutral-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .admin-stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-xl);
+    }
+
+    .admin-stat-icon.pending {
+      background-color: #FEF3C7;
+    }
+
+    .admin-stat-icon.approved {
+      background-color: #D1FAE5;
+    }
+
+    .admin-stat-icon.total {
+      background-color: var(--primary-100);
+    }
+
+    .admin-stat-value {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--neutral-900);
+      line-height: 1;
+    }
+
+    /* Table Container */
+    .admin-table-container {
+      background-color: #ffffff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--neutral-200);
+      overflow: hidden;
+    }
+
+    .admin-table-header {
+      padding: var(--spacing-5);
+      border-bottom: 1px solid var(--neutral-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--spacing-4);
+    }
+
+    .admin-table-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      color: var(--neutral-900);
+      margin-bottom: 0;
+    }
+
+    .admin-table-count {
+      font-size: var(--font-size-sm);
+      color: var(--neutral-600);
+      background-color: var(--neutral-100);
+      padding: var(--spacing-1) var(--spacing-3);
+      border-radius: var(--radius-full);
+    }
+
+    /* Table */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .admin-table thead {
+      background-color: var(--neutral-50);
+      border-bottom: 2px solid var(--neutral-200);
+    }
+
+    .admin-table th {
+      padding: var(--spacing-4) var(--spacing-5);
+      text-align: left;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--neutral-700);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .admin-table td {
+      padding: var(--spacing-4) var(--spacing-5);
+      border-bottom: 1px solid var(--neutral-200);
+      font-size: var(--font-size-base);
+      color: var(--neutral-700);
+    }
+
+    .admin-table tbody tr {
+      transition: background-color var(--transition-fast);
+    }
+
+    .admin-table tbody tr:hover {
+      background-color: var(--neutral-50);
+    }
+
+    .admin-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Table Cell Styles */
+    .table-cell-pg {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-3);
+    }
+
+    .table-pg-image {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      background-color: var(--neutral-200);
+      flex-shrink: 0;
+    }
+
+    .table-pg-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-1);
+    }
+
+    .table-pg-name {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+      color: var(--neutral-900);
+    }
+
+    .table-pg-location {
+      font-size: var(--font-size-sm);
+      color: var(--neutral-600);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-1);
+    }
+
+    .table-pg-location-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--neutral-400);
+    }
+
+    .table-cell-rent {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--primary-600);
+    }
+
+    .table-cell-owner {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+    }
+
+    .table-owner-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-xs);
+      flex-shrink: 0;
+    }
+
+    .table-owner-name {
+      font-size: var(--font-size-sm);
+      color: var(--neutral-700);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .table-cell-date {
+      font-size: var(--font-size-sm);
+      color: var(--neutral-600);
+    }
+
+    .table-cell-actions {
+      display: flex;
+      gap: var(--spacing-2);
+    }
+
+    .table-action-btn {
+      padding: var(--spacing-2) var(--spacing-4);
+      font-size: var(--font-size-sm);
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      font-weight: var(--font-weight-medium);
+      transition: all var(--transition-fast);
+      font-family: var(--font-family);
+    }
+
+    .table-action-btn.approve {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+
+    .table-action-btn.approve:hover {
+      background-color: #059669;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-action-btn.delete {
+      background-color: var(--error);
+      color: #ffffff;
+    }
+
+    .table-action-btn.delete:hover {
+      background-color: #DC2626;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Empty State */
+    .admin-empty-state {
+      text-align: center;
+      padding: var(--spacing-12) var(--spacing-4);
+    }
+
+    .admin-empty-icon {
+      font-size: var(--font-size-4xl);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .admin-empty-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      color: var(--neutral-900);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .admin-empty-text {
+      font-size: var(--font-size-base);
+      color: var(--neutral-600);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .admin-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .admin-table thead,
+      .admin-table tbody,
+      .admin-table tr,
+      .admin-table td,
+      .admin-table th {
+        display: block;
+      }
+
+      .admin-table thead {
+        display: none;
+      }
+
+      .admin-table tr {
+        border: 1px solid var(--neutral-200);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--spacing-4);
+        padding: var(--spacing-4);
+        background-color: #ffffff;
+      }
+
+      .admin-table td {
+        border: none;
+        padding: var(--spacing-2) 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .admin-table td::before {
+        content: attr(data-label);
+        font-weight: var(--font-weight-semibold);
+        color: var(--neutral-700);
+        text-transform: uppercase;
+        font-size: var(--font-size-xs);
+        margin-right: var(--spacing-2);
+      }
+
+      .table-cell-pg {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .table-cell-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .table-action-btn {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .admin-title {
+        font-size: var(--font-size-2xl);
+      }
+
+      .admin-user-name {
+        display: none;
+      }
+
+      .admin-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Navbar tweaks for admin page */
+    .navbar-brand-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      background-color: var(--primary-100);
+      color: var(--primary-600);
+      font-weight: var(--font-weight-semibold);
+      margin-right: var(--spacing-2);
+    }
+
+    .admin-user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-sm);
+      flex-shrink: 0;
+    }
+
+    .admin-user-name {
+      color: var(--neutral-700);
+      font-weight: var(--font-weight-medium);
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-dashboard-wrapper">
+    <!-- Top Navbar -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="landing.html" class="navbar-brand">
+          <div class="navbar-brand-icon">🏠</div>
+          <span>PG Finder</span>
+        </a>
+
+        <div class="navbar-menu" style="display:flex;align-items:center;gap:var(--spacing-3);">
+          <div class="admin-user" id="userMenu" style="display:flex;align-items:center;gap:var(--spacing-2);">
+            <div class="admin-user-avatar" id="userAvatar">AD</div>
+            <span class="admin-user-name" id="userName">Admin</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="logout()" style="margin-left: var(--spacing-2);">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      <div class="admin-header">
+        <h1 class="admin-title">Admin Dashboard</h1>
+        <p class="admin-subtitle">Review and manage PG listings</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="admin-stats">
+        <div class="admin-stat-card">
+          <div class="admin-stat-header">
+            <span class="admin-stat-label">Pending Reviews</span>
+            <div class="admin-stat-icon pending">⏳</div>
+          </div>
+          <div class="admin-stat-value">12</div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-header">
+            <span class="admin-stat-label">Approved Today</span>
+            <div class="admin-stat-icon approved">✓</div>
+          </div>
+          <div class="admin-stat-value">8</div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-header">
+            <span class="admin-stat-label">Total Listings</span>
+            <div class="admin-stat-icon total">📋</div>
+          </div>
+          <div class="admin-stat-value">156</div>
+        </div>
+      </div>
+
+      <!-- Pending Listings Table -->
+      <div class="admin-table-container">
+        <div class="admin-table-header">
+          <div>
+            <h2 class="admin-table-title">Pending PG Listings</h2>
+            <span class="admin-table-count">12 listings awaiting review</span>
+          </div>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>PG Details</th>
+              <th>Rent</th>
+              <th>Owner</th>
+              <th>Submitted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row 1 -->
+            <tr>
+              <td data-label="PG Details">
+                <div class="table-cell-pg">
+                  <img src="https://via.placeholder.com/60x60?text=PG+1" alt="Cozy Single Room" class="table-pg-image">
+                  <div class="table-pg-info">
+                    <div class="table-pg-name">Cozy Single Room</div>
+                    <div class="table-pg-location">
+                      <svg class="table-pg-location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      </svg>
+                      Near ABC College
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Rent">
+                <span class="table-cell-rent">₹12,000</span>
+              </td>
+              <td data-label="Owner">
+                <div class="table-cell-owner">
+                  <div class="table-owner-avatar">RK</div>
+                  <span class="table-owner-name">Rajesh Kumar</span>
+                </div>
+              </td>
+              <td data-label="Submitted">
+                <span class="table-cell-date">2 days ago</span>
+              </td>
+              <td data-label="Actions">
+                <div class="table-cell-actions">
+                  <button class="table-action-btn approve" onclick="approveListing(this)">Approve</button>
+                  <button class="table-action-btn delete" onclick="deleteListing(this)">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr>
+              <td data-label="PG Details">
+                <div class="table-cell-pg">
+                  <img src="https://via.placeholder.com/60x60?text=PG+2" alt="Shared Room" class="table-pg-image">
+                  <div class="table-pg-info">
+                    <div class="table-pg-name">Shared Room</div>
+                    <div class="table-pg-location">
+                      <svg class="table-pg-location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      </svg>
+                      Near XYZ College
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Rent">
+                <span class="table-cell-rent">₹8,500</span>
+              </td>
+              <td data-label="Owner">
+                <div class="table-cell-owner">
+                  <div class="table-owner-avatar">PK</div>
+                  <span class="table-owner-name">Priya Sharma</span>
+                </div>
+              </td>
+              <td data-label="Submitted">
+                <span class="table-cell-date">1 day ago</span>
+              </td>
+              <td data-label="Actions">
+                <div class="table-cell-actions">
+                  <button class="table-action-btn approve" onclick="approveListing(this)">Approve</button>
+                  <button class="table-action-btn delete" onclick="deleteListing(this)">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr>
+              <td data-label="PG Details">
+                <div class="table-cell-pg">
+                  <img src="https://via.placeholder.com/60x60?text=PG+3" alt="Budget Friendly" class="table-pg-image">
+                  <div class="table-pg-info">
+                    <div class="table-pg-name">Budget Friendly Room</div>
+                    <div class="table-pg-location">
+                      <svg class="table-pg-location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      </svg>
+                      Near XYZ College
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Rent">
+                <span class="table-cell-rent">₹6,000</span>
+              </td>
+              <td data-label="Owner">
+                <div class="table-cell-owner">
+                  <div class="table-owner-avatar">AM</div>
+                  <span class="table-owner-name">Amit Mehta</span>
+                </div>
+              </td>
+              <td data-label="Submitted">
+                <span class="table-cell-date">3 days ago</span>
+              </td>
+              <td data-label="Actions">
+                <div class="table-cell-actions">
+                  <button class="table-action-btn approve" onclick="approveListing(this)">Approve</button>
+                  <button class="table-action-btn delete" onclick="deleteListing(this)">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr>
+              <td data-label="PG Details">
+                <div class="table-cell-pg">
+                  <img src="https://via.placeholder.com/60x60?text=PG+4" alt="Premium Studio" class="table-pg-image">
+                  <div class="table-pg-info">
+                    <div class="table-pg-name">Premium Studio</div>
+                    <div class="table-pg-location">
+                      <svg class="table-pg-location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      </svg>
+                      Near ABC College
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Rent">
+                <span class="table-cell-rent">₹18,000</span>
+              </td>
+              <td data-label="Owner">
+                <div class="table-cell-owner">
+                  <div class="table-owner-avatar">SD</div>
+                  <span class="table-owner-name">Sunita Devi</span>
+                </div>
+              </td>
+              <td data-label="Submitted">
+                <span class="table-cell-date">5 hours ago</span>
+              </td>
+              <td data-label="Actions">
+                <div class="table-cell-actions">
+                  <button class="table-action-btn approve" onclick="approveListing(this)">Approve</button>
+                  <button class="table-action-btn delete" onclick="deleteListing(this)">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 5 -->
+            <tr>
+              <td data-label="PG Details">
+                <div class="table-cell-pg">
+                  <img src="https://via.placeholder.com/60x60?text=PG+5" alt="Comfortable Double" class="table-pg-image">
+                  <div class="table-pg-info">
+                    <div class="table-pg-name">Comfortable Double</div>
+                    <div class="table-pg-location">
+                      <svg class="table-pg-location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      </svg>
+                      Near XYZ College
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Rent">
+                <span class="table-cell-rent">₹10,000</span>
+              </td>
+              <td data-label="Owner">
+                <div class="table-cell-owner">
+                  <div class="table-owner-avatar">VP</div>
+                  <span class="table-owner-name">Vikram Patel</span>
+                </div>
+              </td>
+              <td data-label="Submitted">
+                <span class="table-cell-date">4 days ago</span>
+              </td>
+              <td data-label="Actions">
+                <div class="table-cell-actions">
+                  <button class="table-action-btn approve" onclick="approveListing(this)">Approve</button>
+                  <button class="table-action-btn delete" onclick="deleteListing(this)">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Admin API integration for approvals and deletions
+    const ADMIN_API_BASE = (window.API_BASE_URL || API_BASE_URL || '/api').replace(/\/$/, '');
+
+    // Simple HTML escape
+    function escapeHtml(str) {
+      if (str === undefined || str === null) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    // Fetch pending PGs and render table rows
+    async function fetchPendingPGs() {
+      const tbody = document.querySelector('.admin-table tbody');
+      if (!tbody) return;
+
+      // Show loading row
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: var(--spacing-6);">Loading pending listings…</td></tr>`;
+
+      const url = `${ADMIN_API_BASE}/admin/pgs`;
+      console.log('Fetching pending PGs from', url);
+
+      try {
+        const res = await fetch(url, { method: 'GET' });
+        if (!res.ok) throw new Error(`Server returned ${res.status}`);
+        const data = await res.json();
+        const listings = Array.isArray(data) ? data : (Array.isArray(data.listings) ? data.listings : []);
+
+        console.log('Fetched PG count:', listings.length);
+
+        if (!listings.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="admin-empty-state"><div class="admin-empty-icon">📭</div><div class="admin-empty-title">No pending listings</div><div class="admin-empty-text">There are no pending PGs awaiting review.</div></td></tr>`;
+          updateStats();
+          return;
+        }
+
+        // Render rows
+        tbody.innerHTML = '';
+        listings.forEach(listing => {
+          const id = listing.id || listing._id || '';
+          const name = escapeHtml(listing.name || 'Untitled');
+          const rent = listing.rent ? `₹${Number(listing.rent).toLocaleString('en-IN')}` : '-';
+          const ownerName = escapeHtml((listing.owner && listing.owner.name) || listing.ownerName || 'Owner');
+          const submitted = escapeHtml(listing.submittedAt || listing.createdAt || 'Recently');
+          const image = escapeHtml(listing.image || `https://via.placeholder.com/60x60?text=${encodeURIComponent(name)}`);
+
+          const row = document.createElement('tr');
+          row.dataset.id = id;
+          row.innerHTML = `
+            <td data-label="PG Details">
+              <div class="table-cell-pg">
+                <img src="${image}" alt="${name}" class="table-pg-image">
+                <div class="table-pg-info">
+                  <div class="table-pg-name">${name}</div>
+                  <div class="table-pg-location">${escapeHtml(listing.location || listing.city || '')}</div>
+                </div>
+              </div>
+            </td>
+            <td data-label="Rent"><span class="table-cell-rent">${rent}</span></td>
+            <td data-label="Owner">
+              <div class="table-cell-owner">
+                <div class="table-owner-avatar">${escapeHtml((ownerName || 'O').slice(0,2))}</div>
+                <span class="table-owner-name">${ownerName}</span>
+              </div>
+            </td>
+            <td data-label="Submitted"><span class="table-cell-date">${submitted}</span></td>
+            <td data-label="Actions">
+              <div class="table-cell-actions">
+                <button class="table-action-btn approve" onclick="approveListing(this)">Approve</button>
+                <button class="table-action-btn delete" onclick="deleteListing(this)">Delete</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+
+        updateStats();
+      } catch (err) {
+        console.error('Failed to fetch pending PGs:', err);
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: var(--spacing-6);">Unable to load pending listings</td></tr>`;
+      }
+    }
+
+    // Approve Listing (calls PATCH /api/admin/pgs/:id/approve)
+    async function approveListing(button) {
+      const row = button.closest('tr');
+      if (!row) return;
+      const id = row.dataset.id;
+      const pgName = row.querySelector('.table-pg-name').textContent || '';
+
+      if (!id) {
+        // Fallback to original behavior
+        if (confirm(`Are you sure you want to approve "${pgName}"?`)) {
+          row.style.opacity = '0';
+          setTimeout(() => { row.remove(); updateStats(); showNotification('Listing approved successfully!', 'success'); }, 300);
+        }
+        return;
+      }
+
+      if (!confirm(`Are you sure you want to approve "${pgName}"?`)) return;
+
+      const url = `${ADMIN_API_BASE}/admin/pgs/${encodeURIComponent(id)}/approve`;
+      console.log('Approving via', url);
+      try {
+        const res = await fetch(url, { method: 'PATCH' });
+        if (!res.ok) throw new Error(`Server returned ${res.status}`);
+        // success: remove row
+        row.style.transition = 'opacity 0.3s ease';
+        row.style.opacity = '0';
+        setTimeout(() => { row.remove(); updateStats(); showNotification('Listing approved successfully!', 'success'); }, 300);
+      } catch (err) {
+        console.error('Approve failed:', err);
+        showNotification('Failed to approve listing. See console for details.', 'error');
+      }
+    }
+
+    // Delete Listing (calls DELETE /api/admin/pgs/:id)
+    async function deleteListing(button) {
+      const row = button.closest('tr');
+      if (!row) return;
+      const id = row.dataset.id;
+      const pgName = row.querySelector('.table-pg-name').textContent || '';
+
+      if (!confirm(`Are you sure you want to delete "${pgName}"? This action cannot be undone.`)) return;
+
+      if (!id) {
+        // fallback
+        row.style.opacity = '0';
+        setTimeout(() => { row.remove(); updateStats(); showNotification('Listing deleted successfully!', 'error'); }, 300);
+        return;
+      }
+
+      const url = `${ADMIN_API_BASE}/admin/pgs/${encodeURIComponent(id)}`;
+      console.log('Deleting via', url);
+      try {
+        const res = await fetch(url, { method: 'DELETE' });
+        if (!res.ok) throw new Error(`Server returned ${res.status}`);
+        row.style.transition = 'opacity 0.3s ease';
+        row.style.opacity = '0';
+        setTimeout(() => { row.remove(); updateStats(); showNotification('Listing deleted successfully!', 'error'); }, 300);
+      } catch (err) {
+        console.error('Delete failed:', err);
+        showNotification('Failed to delete listing. See console for details.', 'error');
+      }
+    }
+
+    // Update Stats (pending count badge and stat card)
+    function updateStats() {
+      const table = document.querySelector('.admin-table tbody');
+      const pendingCount = table ? table.querySelectorAll('tr').length : 0;
+      const pendingStat = document.querySelectorAll('.admin-stat-card .admin-stat-value')[0];
+      if (pendingStat) pendingStat.textContent = pendingCount;
+      const countBadge = document.querySelector('.admin-table-count');
+      if (countBadge) countBadge.textContent = `${pendingCount} listing${pendingCount !== 1 ? 's' : ''} awaiting review`;
+    }
+
+    // Show Notification (kept simple)
+    function showNotification(message, type) {
+      // type can be 'success' or 'error' — keep simple alert for now
+      try { alert(message); } catch (e) { console.log(message); }
+    }
+
+    // Load user data and display in navbar
+    function loadUserData() {
+      const user = getUser();
+      if (user) {
+        const userNameEl = document.getElementById('userName');
+        const userAvatarEl = document.getElementById('userAvatar');
+        if (userNameEl && user.name) userNameEl.textContent = user.name;
+        if (userAvatarEl && user.name) {
+          const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+          userAvatarEl.textContent = initials;
+        }
+      }
+    }
+
+    // Route Protection - Admin Dashboard
+    if (initRouteProtection('admin')) {
+      loadUserData();
+      // Fetch pending PGs for admin review
+      fetchPendingPGs();
+    }
+  </script>
+</body>
+</html>
+

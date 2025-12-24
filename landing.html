@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PG Finder - Find Verified PGs Near Your College</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="styles/design-system.css">
+  
+  <style>
+    /* Landing Page Specific Styles */
+    .landing-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--neutral-200);
+      padding: var(--spacing-4) 0;
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .landing-header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-4);
+    }
+
+    .landing-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--primary-600);
+      text-decoration: none;
+    }
+
+    .landing-logo-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      font-size: var(--font-size-lg);
+    }
+
+    .landing-auth {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-3);
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, var(--primary-50) 0%, #ffffff 100%);
+      padding: var(--spacing-16) var(--spacing-4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--primary-100) 0%, transparent 70%);
+      opacity: 0.5;
+      border-radius: 50%;
+    }
+
+    .hero-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-headline {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--neutral-900);
+      margin-bottom: var(--spacing-4);
+      line-height: var(--line-height-tight);
+    }
+
+    .hero-subheadline {
+      font-size: var(--font-size-lg);
+      color: var(--neutral-600);
+      margin-bottom: var(--spacing-8);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .hero-search {
+      background-color: #ffffff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: var(--spacing-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+      margin-bottom: var(--spacing-8);
+      border: 1px solid var(--neutral-200);
+    }
+
+    .hero-search-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+
+    .hero-search-input-group {
+      flex: 1;
+      position: relative;
+    }
+
+    .hero-search-input {
+      width: 100%;
+      padding: var(--spacing-4) var(--spacing-4) var(--spacing-4) calc(var(--spacing-4) + 24px + var(--spacing-3));
+      font-size: var(--font-size-base);
+      border: 1px solid var(--neutral-300);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+
+    .hero-search-input:focus {
+      border-color: var(--primary-500);
+      box-shadow: 0 0 0 3px var(--primary-100);
+    }
+
+    .hero-search-icon {
+      position: absolute;
+      left: var(--spacing-4);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--neutral-400);
+      width: 20px;
+      height: 20px;
+    }
+
+    .hero-search-button {
+      width: 100%;
+      padding: var(--spacing-4);
+      font-size: var(--font-size-base);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3);
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .hero-headline {
+        font-size: var(--font-size-4xl);
+      }
+
+      .hero-search-row {
+        flex-direction: row;
+      }
+
+      .hero-search-button {
+        width: auto;
+        min-width: 140px;
+      }
+
+      .hero-cta {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero-section {
+        padding: var(--spacing-20) var(--spacing-4);
+      }
+
+      .hero-headline {
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+      }
+    }
+
+    .features-section {
+      padding: var(--spacing-16) var(--spacing-4);
+      background-color: #ffffff;
+    }
+
+    .features-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-8);
+      margin-top: var(--spacing-10);
+    }
+
+    @media (min-width: 768px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-6);
+      }
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: var(--spacing-6);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition-base);
+    }
+
+    .feature-card:hover {
+      background-color: var(--neutral-50);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto var(--spacing-4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      border-radius: var(--radius-xl);
+      color: #ffffff;
+      font-size: var(--font-size-3xl);
+    }
+
+    .feature-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      color: var(--neutral-900);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .feature-description {
+      font-size: var(--font-size-base);
+      color: var(--neutral-600);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .cta-section {
+      padding: var(--spacing-16) var(--spacing-4);
+      background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .cta-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta-title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: #ffffff;
+      margin-bottom: var(--spacing-4);
+    }
+
+    .cta-subtitle {
+      font-size: var(--font-size-lg);
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: var(--spacing-8);
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-4);
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .cta-buttons {
+        flex-direction: row;
+      }
+    }
+
+    .cta-button-primary {
+      background-color: #ffffff;
+      color: var(--primary-600);
+    }
+
+    .cta-button-primary:hover {
+      background-color: var(--neutral-100);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-button-secondary {
+      background-color: transparent;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+    }
+
+    .cta-button-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .footer {
+      background-color: var(--neutral-900);
+      color: var(--neutral-300);
+      padding: var(--spacing-8) var(--spacing-4);
+      text-align: center;
+    }
+
+    .footer-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-text {
+      font-size: var(--font-size-sm);
+      color: var(--neutral-400);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="landing-header">
+    <div class="landing-header-container">
+      <a href="#" class="landing-logo">
+        <div class="landing-logo-icon">🏠</div>
+        <span>PG Finder</span>
+      </a>
+      
+      <div class="landing-auth">
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-headline">
+          Find Verified PGs Near Your College
+        </h1>
+        <p class="hero-subheadline">
+          Discover safe, affordable, and verified paying guest accommodations. 
+          No brokers, no hidden charges. Just the perfect PG for you.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="hero-search">
+          <div class="hero-search-row">
+            <div class="hero-search-input-group">
+              <svg class="hero-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <input 
+                type="text" 
+                class="hero-search-input" 
+                placeholder="Enter college name or location"
+              >
+            </div>
+            <button class="btn btn-primary hero-search-button">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 8px;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              Search
+            </button>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta">
+          <a href="#" class="btn btn-primary btn-lg">Find PG</a>
+          <a href="#" class="btn btn-outline btn-lg">List Your PG</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="features-container">
+      <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <h2 style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); margin-bottom: var(--spacing-4);">
+          Why Choose PG Finder?
+        </h2>
+        <p style="font-size: var(--font-size-lg); color: var(--neutral-600);">
+          We make finding the perfect PG simple, safe, and hassle-free.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1: Verified Listings -->
+        <div class="feature-card">
+          <div class="feature-icon">✓</div>
+          <h3 class="feature-title">Verified Listings</h3>
+          <p class="feature-description">
+            All PG listings are verified by our team. Real photos, accurate details, 
+            and genuine reviews from verified tenants.
+          </p>
+        </div>
+
+        <!-- Feature 2: Price & Distance Filters -->
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3 class="feature-title">Price & Distance Filters</h3>
+          <p class="feature-description">
+            Find PGs that fit your budget and are within walking distance from your college. 
+            Filter by price range, distance, and amenities.
+          </p>
+        </div>
+
+        <!-- Feature 3: No Brokers -->
+        <div class="feature-card">
+          <div class="feature-icon">🚫</div>
+          <h3 class="feature-title">No Brokers</h3>
+          <p class="feature-description">
+            Connect directly with PG owners. No middlemen, no brokerage fees, 
+            no hidden charges. Transparent pricing, always.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <h2 class="cta-title">Ready to Find Your Perfect PG?</h2>
+      <p class="cta-subtitle">
+        Join thousands of students who found their ideal accommodation through PG Finder.
+      </p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-lg cta-button-primary">Find PG</a>
+        <a href="#" class="btn btn-lg cta-button-secondary">List Your PG</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p class="footer-text">
+        © 2024 PG Finder. All rights reserved. | Find your perfect PG today.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
+

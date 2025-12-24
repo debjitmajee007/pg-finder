@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PG Finder - Design System Demo</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Inline small PNG favicon (data URI) to avoid /favicon.ico 404 -->
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAIAAADZF8uwAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAB1JREFUCNdjYGBgYAAAAAQAAV6D+NwAAAAASUVORK5CYII=">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="styles/design-system.css">
+</head>
+<body>
+  <div class="layout-wrapper">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="#" class="navbar-brand">
+          <span>🏠</span>
+          <span>PG Finder</span>
+        </a>
+        
+        <ul class="navbar-menu" id="navbarMenu">
+          <li class="navbar-menu-item">
+            <a href="#" class="navbar-link active">Home</a>
+          </li>
+          <li class="navbar-menu-item">
+            <a href="#" class="navbar-link">Search</a>
+          </li>
+          <li class="navbar-menu-item">
+            <a href="#" class="navbar-link">List Your PG</a>
+          </li>
+          <li class="navbar-menu-item">
+            <a href="#" class="navbar-link">About</a>
+          </li>
+          <li class="navbar-menu-item">
+            <a href="#" class="navbar-link">Contact</a>
+          </li>
+        </ul>
+        
+        <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle menu">
+          <svg class="navbar-toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <h1>PG Finder Design System</h1>
+        <p>This page demonstrates all the reusable components in the design system.</p>
+
+        <!-- Buttons Section -->
+        <section style="margin-top: var(--spacing-10);">
+          <h2>Buttons</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-4); margin-top: var(--spacing-4);">
+            <button class="btn btn-primary">Primary Button</button>
+            <button class="btn btn-secondary">Secondary Button</button>
+            <button class="btn btn-outline">Outline Button</button>
+            <button class="btn btn-ghost">Ghost Button</button>
+          </div>
+          
+          <h3 style="margin-top: var(--spacing-6);">Button Sizes</h3>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-4); margin-top: var(--spacing-4);">
+            <button class="btn btn-primary btn-sm">Small</button>
+            <button class="btn btn-primary">Default</button>
+            <button class="btn btn-primary btn-lg">Large</button>
+          </div>
+          
+          <h3 style="margin-top: var(--spacing-6);">Full Width Button</h3>
+          <div style="max-width: 400px; margin-top: var(--spacing-4);">
+            <button class="btn btn-primary btn-block">Full Width Button</button>
+          </div>
+        </section>
+
+        <!-- Input Fields Section -->
+        <section style="margin-top: var(--spacing-10);">
+          <h2>Input Fields</h2>
+          <div style="max-width: 500px; margin-top: var(--spacing-4);">
+            <div class="form-group">
+              <label class="form-label" for="name">Name</label>
+              <input type="text" id="name" class="form-input" placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label required" for="email">Email</label>
+              <input type="email" id="email" class="form-input" placeholder="Enter your email">
+              <span class="form-help">We'll never share your email with anyone else.</span>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="location">Location</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <input type="text" id="location" class="form-input" placeholder="Search location">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="budget">Budget</label>
+              <select id="budget" class="form-select">
+                <option value="">Select budget range</option>
+                <option value="5000-10000">₹5,000 - ₹10,000</option>
+                <option value="10000-15000">₹10,000 - ₹15,000</option>
+                <option value="15000-20000">₹15,000 - ₹20,000</option>
+                <option value="20000+">₹20,000+</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" class="form-textarea" placeholder="Enter your message"></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-checkbox-label">
+                <input type="checkbox" class="form-checkbox">
+                <span>I agree to the terms and conditions</span>
+              </label>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-radio-label">
+                <input type="radio" name="gender" class="form-radio" value="male">
+                <span>Male</span>
+              </label>
+              <label class="form-radio-label" style="margin-top: var(--spacing-2);">
+                <input type="radio" name="gender" class="form-radio" value="female">
+                <span>Female</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cards Section -->
+        <section style="margin-top: var(--spacing-10);">
+          <h2>Cards</h2>
+          <div class="card-grid" style="margin-top: var(--spacing-4);">
+            <div class="card">
+              <img src="https://via.placeholder.com/400x200?text=PG+Room" alt="PG Room" class="card-image">
+              <div class="card-body">
+                <h3 class="card-title">Cozy Single Room</h3>
+                <p style="margin-bottom: var(--spacing-3);">Near College Campus, fully furnished with all amenities.</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--spacing-4);">
+                  <span style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--primary-600);">
+                    ₹12,000/mo
+                  </span>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <img src="https://via.placeholder.com/400x200?text=PG+Room" alt="PG Room" class="card-image">
+              <div class="card-body">
+                <h3 class="card-title">Shared Room</h3>
+                <p style="margin-bottom: var(--spacing-3);">Spacious shared accommodation with modern facilities.</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--spacing-4);">
+                  <span style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--primary-600);">
+                    ₹8,000/mo
+                  </span>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Premium Studio</h3>
+                <p class="card-subtitle">Private bathroom & kitchen</p>
+              </div>
+              <div class="card-body">
+                <p style="margin-bottom: var(--spacing-3);">Luxury studio apartment with all modern amenities and 24/7 security.</p>
+                <ul style="list-style: none; margin-bottom: var(--spacing-4);">
+                  <li style="padding: var(--spacing-1) 0;">✓ WiFi Included</li>
+                  <li style="padding: var(--spacing-1) 0;">✓ AC Available</li>
+                  <li style="padding: var(--spacing-1) 0;">✓ Laundry Service</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--primary-600);">
+                    ₹18,000/mo
+                  </span>
+                  <button class="btn btn-outline btn-sm">Contact Owner</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filter Panel Section -->
+        <section style="margin-top: var(--spacing-10);">
+          <h2>Filter Panel</h2>
+          
+          <button class="filter-toggle hidden-desktop" id="filterToggle">
+            <span>Filters</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+            </svg>
+          </button>
+          
+          <div class="filter-panel filter-panel-mobile" id="filterPanel">
+            <div class="filter-panel-header">
+              <h3 class="filter-panel-title">Filter Properties</h3>
+              <button class="filter-panel-reset">Reset</button>
+            </div>
+            
+            <div class="filter-section">
+              <h4 class="filter-section-title">Budget Range</h4>
+              <div class="filter-options">
+                <label class="form-radio-label">
+                  <input type="radio" name="budget" class="form-radio" value="5000-10000">
+                  <span>₹5,000 - ₹10,000</span>
+                </label>
+                <label class="form-radio-label">
+                  <input type="radio" name="budget" class="form-radio" value="10000-15000">
+                  <span>₹10,000 - ₹15,000</span>
+                </label>
+                <label class="form-radio-label">
+                  <input type="radio" name="budget" class="form-radio" value="15000-20000">
+                  <span>₹15,000 - ₹20,000</span>
+                </label>
+                <label class="form-radio-label">
+                  <input type="radio" name="budget" class="form-radio" value="20000+">
+                  <span>₹20,000+</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-section">
+              <h4 class="filter-section-title">Room Type</h4>
+              <div class="filter-options">
+                <label class="form-checkbox-label">
+                  <input type="checkbox" class="form-checkbox" value="single">
+                  <span>Single Room</span>
+                </label>
+                <label class="form-checkbox-label">
+                  <input type="checkbox" class="form-checkbox" value="shared">
+                  <span>Shared Room</span>
+                </label>
+                <label class="form-checkbox-label">
+                  <input type="checkbox" class="form-checkbox" value="studio">
+                  <span>Studio</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-section">
+              <h4 class="filter-section-title">Amenities</h4>
+              <div class="filter-options">
+                <label class="form-checkbox-label">
+                  <input type="checkbox" class="form-checkbox" value="wifi">
+                  <span>WiFi</span>
+                </label>
+                <label class="form-checkbox-label">
+                  <input type="checkbox" class="form-checkbox" value="ac">
+                  <span>AC</span>
+                </label>
+                <label class="form-checkbox-label">
+                  <input type="checkbox" class="form-checkbox" value="laundry">
+                  <span>Laundry</span>
+                </label>
+                <label class="form-checkbox-label">
+                  <input type="checkbox" class="form-checkbox" value="parking">
+                  <span>Parking</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-panel-footer">
+              <button class="btn btn-outline">Clear</button>
+              <button class="btn btn-primary">Apply Filters</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Simple JavaScript for mobile menu toggle -->
+  <script>
+    // Navbar toggle
+    const navbarToggle = document.getElementById('navbarToggle');
+    const navbarMenu = document.getElementById('navbarMenu');
+    
+    if (navbarToggle) {
+      navbarToggle.addEventListener('click', () => {
+        navbarMenu.classList.toggle('active');
+      });
+    }
+    
+    // Filter panel toggle (mobile)
+    const filterToggle = document.getElementById('filterToggle');
+    const filterPanel = document.getElementById('filterPanel');
+    
+    if (filterToggle) {
+      filterToggle.addEventListener('click', () => {
+        filterPanel.classList.toggle('active');
+      });
+    }
+  </script>
+</body>
+</html>
+

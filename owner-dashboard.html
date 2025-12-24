@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard - PG Finder</title>
+    <link rel="stylesheet" href="styles/design-system.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2196F3;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2196F3;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #2196F3;
+            border-bottom-color: #2196F3;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input {
+            width: auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .status-approved {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .card-location {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .card-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2196F3;
+            margin-bottom: 15px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-actions button {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #2196F3;
+            background: white;
+            color: #2196F3;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">🏠 PG Finder</div>
+        <div class="user-info">
+            <div class="avatar" id="avatarInitial">RK</div>
+            <span id="userName">Rajesh Kumar</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="header">
+            <h1>Owner Dashboard</h1>
+            <p>Manage your PG listings and track their status</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('add-pg', event)">➕ Add New PG</button>
+            <button class="tab-btn" onclick="switchTab('my-pgs', event)">📋 My PGs</button>
+        </div>
+
+        <!-- Add PG Tab -->
+        <div id="add-pg" class="tab-content active">
+            <div class="form-section">
+                <h2>Add New PG Listing</h2>
+                <div id="formMessage"></div>
+                <form id="pgForm" onsubmit="handleAddPG(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>PG Name</label>
+                            <input type="text" id="pgName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Monthly Rent (₹)</label>
+                            <input type="number" id="pgRent" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="pgAddress" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="pgCity" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pincode</label>
+                            <input type="text" id="pgPincode" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Distance from College (km)</label>
+                            <input type="number" id="pgDistance" step="0.1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nearest College</label>
+                            <input type="text" id="pgCollege" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Room Type</label>
+                            <select id="pgRoomType" required>
+                                <option value="">Select room type</option>
+                                <option value="single">Single Occupancy</option>
+                                <option value="shared">Shared Room</option>
+                                <option value="studio">Studio</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="pgGender" required>
+                                <option value="">Select gender</option>
+                                <option value="male">Male Only</option>
+                                <option value="female">Female Only</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Security Deposit (₹)</label>
+                            <input type="number" id="pgDeposit" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Facilities</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="facility-wifi" value="WiFi">
+                                <label for="facility-wifi">WiFi</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="facility-ac" value="AC">
+                                <label for="facility-ac">Air Conditioning</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="facility-laundry" value="Laundry">
+                                <label for="facility-laundry">Laundry</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="facility-parking" value="Parking">
+                                <label for="facility-parking">Parking</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="facility-food" value="Food">
+                                <label for="facility-food">Food Included</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="facility-security" value="24/7 Security">
+                                <label for="facility-security">24/7 Security</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="facility-water" value="24/7 Water">
+                                <label for="facility-water">24/7 Water</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="facility-tv" value="TV">
+                                <label for="facility-tv">TV</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="pgDescription" placeholder="Describe your PG..."></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                        <button type="submit" class="btn btn-primary">Submit for Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- My PGs Tab -->
+        <div id="my-pgs" class="tab-content">
+            <div id="pgsList" class="listings">
+                <div class="loading">Loading your listings...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ✅ DECLARE API_BASE_URL ONLY ONCE - at the top
+        const API_BASE_URL = "http://localhost:3000/api";
+
+        // Initialize on page load
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = JSON.parse(localStorage.getItem("user"));
+            const token = localStorage.getItem("token");
+
+            if (!user || !token) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            document.getElementById("userName").textContent = user.name;
+            const initials = user.name.split(" ").map(n => n[0]).join("").toUpperCase();
+            document.getElementById("avatarInitial").textContent = initials;
+
+            // Load PGs
+            loadOwnerPGs();
+        });
+
+        function switchTab(tabName, event) {
+            // Prevent default button behavior
+            if (event) {
+                event.preventDefault();
+            }
+
+            // Hide all tabs
+            document.querySelectorAll(".tab-content").forEach(tab => {
+                tab.classList.remove("active");
+            });
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add("active");
+            event.target.classList.add("active");
+        }
+
+        async function handleAddPG(event) {
+            event.preventDefault();
+
+            const token = localStorage.getItem("token");
+            const messageDiv = document.getElementById("formMessage");
+
+            // Get facilities
+            const facilities = [];
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+                facilities.push(cb.value);
+            });
+
+            const pgData = {
+                pgName: document.getElementById("pgName").value,
+                pgRent: parseInt(document.getElementById("pgRent").value),
+                pgAddress: document.getElementById("pgAddress").value,
+                pgCity: document.getElementById("pgCity").value,
+                pgPincode: document.getElementById("pgPincode").value,
+                pgDistance: parseFloat(document.getElementById("pgDistance").value),
+                pgCollege: document.getElementById("pgCollege").value,
+                pgRoomType: document.getElementById("pgRoomType").value,
+                pgGender: document.getElementById("pgGender").value,
+                pgDeposit: parseInt(document.getElementById("pgDeposit").value),
+                facilities: facilities,
+                pgDescription: document.getElementById("pgDescription").value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/pg/add`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(pgData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    messageDiv.className = "success";
+                    messageDiv.textContent = "✅ PG submitted for approval!";
+                    document.getElementById("pgForm").reset();
+                    setTimeout(() => {
+                        messageDiv.textContent = "";
+                        loadOwnerPGs();
+                        switchTab("my-pgs", { target: document.querySelectorAll(".tab-btn")[1] });
+                    }, 2000);
+                } else {
+                    messageDiv.className = "error";
+                    messageDiv.textContent = `❌ ${result.error || "Error submitting PG"}`;
+                }
+            } catch (error) {
+                messageDiv.className = "error";
+                messageDiv.textContent = `❌ Network error: ${error.message}`;
+            }
+        }
+
+        async function loadOwnerPGs() {
+            const token = localStorage.getItem("token");
+            const pgsList = document.getElementById("pgsList");
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/owner/pgs`, {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.listings.length > 0) {
+                    pgsList.innerHTML = result.listings.map(pg => `
+                        <div class="card">
+                            <div class="card-image">📸 No Image</div>
+                            <div class="card-body">
+                                <div class="card-title">${pg.name}</div>
+                                <span class="card-status ${pg.status === 'approved' ? 'status-approved' : 'status-pending'}">
+                                    ${pg.status === 'approved' ? '✓ Approved' : '⏳ Pending'}
+                                </span>
+                                <div class="card-location">📍 ${pg.address}, ${pg.city}</div>
+                                <div class="card-price">₹${pg.rent}/mo</div>
+                                <div class="card-actions">
+                                    <button type="button">Edit</button>
+                                    <button type="button">View</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join("");
+                } else {
+                    pgsList.innerHTML = "<p style='text-align: center; color: #999;'>No PGs listed yet</p>";
+                }
+            } catch (error) {
+                pgsList.innerHTML = `<p style='color: red;'>Error loading PGs: ${error.message}</p>`;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>
+
